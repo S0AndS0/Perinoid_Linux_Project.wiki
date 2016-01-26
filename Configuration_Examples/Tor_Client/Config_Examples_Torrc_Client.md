@@ -32,7 +32,8 @@ ControlPort 9${_tor_count}51
 ```
 
 If using a bridge to connect to Tor append the following depending on bridge type. 
-Note these configurations within `Sandcastle.sh` script are handled by [Append_torrc_use_bridges] function under [~/functions/tor/extras/] directory
+Note these configurations within `Sandcastle.sh` script are handled by [Append_torrc_use_bridges] function under [~/functions/tor/extras/] directory; 
+additinally the `_bridge_finger_print_to_add` variable only needs to be set if the bridge your client is connecting to uses a finger print.
 ```
 UseBridges 1
 ```
@@ -82,28 +83,49 @@ The `Sandcastle.sh` script pack utilizes the following commandline options for c
 bash Sandcastle.sh --var-file=/path_to/client_variables.sh
 ```
 
-CLI-Option 						|	Variable 				|	Default value 	|	Alternet values 	|	
-Notes
+Functions that are used for building Tor client node configurations
 
--C="" or --connections=""					|	_connection_count 			|	8 				|	Number 1 to 9 		|	
-Sets `SocksPort` & `ControlPort` torrc port values and pid config `PidFile` based on internal `_tor_count` variable within `for` loop to write the corect port number to the correct torrc-client file.
+- [Append_torrc_use_bridges](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/tor/extras/append_torrc_use_bridges.sh)
 
--T="" or --tor-node-types="" 			|	_tor_node_types 		|	client 		|	bridge,client,relay,exit,service 	|	
-If bridge is passed then activate funtions required to write configs.
+- [Mod_hosts_file](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/tor/extras/mod_hosts_file.sh)
 
--TD="" or --tor-directory="" 			|	_tor_directory 			|	/etc 		|	/chroot_jails/tor_chroot/etc 	|	
-If modifying a chroot jailed installation, point this to that jailed `/etc` directory.
+- [Ssh_tor_client_configs](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/tor/extras/ssh_tor_client_configs.sh)
 
--TDNSP="" or --tor-dns-port="" 			|	_tor_dns_port 			|	5300 		|	53 		|	
-Sets related torrc configuration file's DNS port and is used by iptables script for opening specifide port.
+- [Torrc_client_configs](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/tor/torrc_writers/torrc_client_configs.sh)
 
--TU="" or --tor-user="" 				|	_tor_user 				|	debian-tor 	|	tor 	|	
-If installing on non-Debian Linux distrobutions this may allow for writing error free torrc files.
 
--TSBA="" or --tor-socks-bind-address=""		|	_tor_socks_bind_address 	|	127.0.0.1 		|	10.10.20.15 		|	
-Sets `SocksBindAddress` & `SocksPolicy accept` IP address values in related torrc configuration files.
+CLI-Option | Variable | Default value | Alternet values
+-----------|----------|---------------|----------------
+-C="" or --connections="" | _connection_count | 8 | Number 1 to 9
+-T="" or --tor-node-types="" | _tor_node_types | client | bridge,client,relay,exit,service
+-TD="" or --tor-directory="" | _tor_directory | /etc | /chroot_jails/tor_chroot/etc
+-TDNSP="" or --tor-dns-port="" | _tor_dns_port | 5300 | 53
+-TU="" or --tor-user="" | _tor_user | debian-tor | tor
+-TSBA="" or --tor-socks-bind-address="" | _tor_socks_bind_address | 127.0.0.1 | 10.10.20.15
+-TSLA="" or --tor-socks-listen-address="" |	_tor_socks_listen_address | 127.0.0.1 | 10.10.20.16
+-ABipv4="" or --add-bridge-ipv4="" | _bridge_ipv4_to_add | null | Externall_IPv4_address_of_Bridge
+-ABipv6="" or --add-bridge-ipv6="" | _bridge_ipv6_to_add | null | Externall_IPv6_address_of_Bridge
+-ABf="" or --add-bridge-finger="" | _bridge_finger_print_to_add | null | Bridge_fingerprint
+-ABt="" or --add-bridge-type="" | _bridge_type_to_add | null | obfs3
+-ABp="" or --add-bridge-port="" | _bridge_port_to_add | null | 9030
+-SHN="" or --ssh-host-name="" | _ssh_host_name | null | Hidden_SSH_server1
+-SHD="" or --ssh-host-domain="" | _ssh_host_domain | null | s0m3d0t.ontion
 
--TSLA="" or --tor-socks-listen-address=""	|	_tor_socks_listen_address 	127.0.0.1 		|	10.10.20.16 		|	
-Sets `SocksListenAddress` & `SocksPolicy accept` IP address values in related torrc configuration files.
+CLI-Option | Variable | Notes
+-----------|----------|------
+-C="" or --connections="" | _connection_count | Sets `SocksPort` & `ControlPort` torrc port values & pid config `PidFile` & `${_hosts_count}` hosts configurations based on internal `_tor_count` variable within `for` loop to write the corect port number to the correct torrc-client file.
+-T="" or --tor-node-types="" | _tor_node_types | If bridge is passed then activate funtions required to write configs.
+-TD="" or --tor-directory="" | _tor_directory | If modifying a chroot jailed installation, point this to that jailed `/etc` directory.
+-TDNSP="" or --tor-dns-port="" | _tor_dns_port | Sets related torrc configuration file's DNS port and is used by iptables script for opening specifide port.
+-TU="" or --tor-user="" | _tor_user | If installing on non-Debian Linux distrobutions this may allow for writing error free torrc files.
+-TSBA="" or --tor-socks-bind-address="" | _tor_socks_bind_address | Sets `SocksBindAddress` & `SocksPolicy accept` IP address values in related torrc configuration files.
+-TSLA="" or --tor-socks-listen-address="" |	Sets `SocksListenAddress` & `SocksPolicy accept` IP address values in related torrc configuration files.
+-ABipv4="" or --add-bridge-ipv4="" | _bridge_ipv4_to_add | Sets IP address for `Bridge` in torrc client configs
+-ABipv6="" or --add-bridge-ipv6="" | _bridge_ipv6_to_add | Sets IP address for `Bridge` in torrc client configs
+-ABf="" or --add-bridge-finger="" | _bridge_finger_print_to_add | Sets fingerprint to use for `Bridge` in torrc client configs
+-ABt="" or --add-bridge-type="" | _bridge_type_to_add | If `obfs3` is set then this is written as `Bridge obfs3` in torrc client configs
+-ABp="" or --add-bridge-port="" | _bridge_port_to_add | If set then this is also written to `Bridge` in torrc client configs
+-SHN="" or --ssh-host-name="" | _ssh_host_name | Writes custom `ssh_config` file with this as the name to use with proxied Tor SSH connections
+-SHD="" or --ssh-host-domain="" | _ssh_host_domain | Writes custom `ssh_config` file with this as the target domain name that should be resolved over Tor client connections.
 
 
