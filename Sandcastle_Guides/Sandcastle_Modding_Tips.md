@@ -3,8 +3,9 @@
 Bash allows for some error reporting by default, often just reporting a line number where the error *maybe*, but by utilizing functions already written for this project it is posible to have more verbose and usefull errors to be reported when a command or function call fails.
 Here are two general examples of this error handling.
 ```bash
-<command_to_test> || Arg_checker --help='<function_name>' --exit='# [<command_to_test>] # Failed'
 _function_args="${@:---help='<function_name>' --exit='# [<function_name>] # Failed to recieve any arguments'}"
+Arg_checker ${_function_args} -ep='<function_name>'
+<command_to_test> || Arg_checker --help='<function_name>' --exit='# [<command_to_test>] # Failed' -ep='<function_name>'
 ```
 
 The first example uses `||` redirection to detect when `<command_to_test>` failed. In *human speek* the first line reads, run `<command_to_test>` and if failed (`||`) run function `Arg_checker` with arguments to print help (`--help=*`) on function and log errors through the use of setting a string value to exit status with `--exit=*`.
