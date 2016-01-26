@@ -59,34 +59,27 @@ The `Sandcastle.sh` script pack utilizes the following commandline options for b
 bash Sandcastle.sh --var-file=/path_to/bridge_variables.sh
 ```
 
-CLI-Option 								|	Variable 				|	Default value 	|	Alternet values 	|	
-Notes
+CLI-Option | Variable | Default value | Alternet values
+----------|-----------|---------------|-----------------
+-B="" or --bridge-nickname="" 		| _tor_bridge_nickname 	| bridge 			| My_Custom_Bridge
+-T="" or --tor-node-types="" 		| _tor_node_types 		| client 			| bridge,client,relay,exit,service
+-TDNSP="" or --tor-dns-port="" 		| _tor_dns_port 		| 5300 				| 53
+-TD="" or --tor-directory="" 		| _tor_directory 		| /etc 				| /chroot_jails/tor_chroot/etc
+-TU="" or --tor-user="" 			| _tor_user 			| debian-tor 		| tor
+-TBT="" or --tor-bridge-types="" 	| _bridge_types 		| private 			| private,public,authoritative
+-TOP="" or --tor-or-port="" 		| _tor_or_port 			| 443 				| 80
+-Lipv4="" or --local-ipv4=""		| _nat_ipv4				| Read from host 	| 192.168.1.4
+-Eipv4="" or --external-ipv4="" 	| _external_ipv4 		| Read from OpenDNS | 1.2.3.4
 
--B="" or --bridge-nickname="" 			|	_tor_bridge_nickname 	|	bridge 		|	My_Custom_Bridge 	|	
-Sets internall variable `${_tor_node_name}` and if set to non-space string, this will cause torrc-bridge to be renamed as well as what start/stop script will controll it's processes.
-
--T="" or --tor-node-types="" 			|	_tor_node_types 		|	client 		|	bridge,client,relay,exit,service 	|	
-If bridge is passed then activate funtions required to write configs.
-
--TDNSP="" or --tor-dns-port="" 			|	_tor_dns_port 			|	5300 		|	53 		|	
-Sets related torrc configuration file's DNS port and is used by iptables script for opening specifide port.
-
--TD="" or --tor-directory="" 			|	_tor_directory 			|	/etc 		|	/chroot_jails/tor_chroot/etc 	|	
-If modifying a chroot jailed installation, point this to that jailed `/etc` directory.
-
--TU="" or --tor-user="" 				|	_tor_user 				|	debian-tor 	|	tor 	|	
-If installing on non-Debian Linux distrobutions this may allow for writing error free torrc files.
-
--TBT="" or --tor-bridge-types="" 		|	_bridge_types 			|	private 	|	private,public,authoritative 	|	
-Tells [Torrc_bridge_configs] function to write customized lines to torrc file based on prefferances. 
-
--TOP="" or --tor-or-port="" 			|	_tor_or_port 			|	443 		|	80 	|	
-Sets the `ORPort` configuration line in related torrc file as well as writes iptables rules to allow incoming connections on the definded port.
-
--Lipv4="" or --local-ipv4=""			|	_nat_ipv4				|	Read from host 	|	192.168.1.4 	|	
-Sets the `Address` & `ORListenAddress` & `TransListenAddress` configuration lines in related torrc file as well as writing iptables rules to allow incoming connections on the defined port.
-
--Eipv4="" or --external-ipv4="" 		|	_external_ipv4 			|	Read from OpenDNS 	|	1.2.3.4 	|	
-Sets the torrc externall IP address to listen for connections on as well as used by iptables functions to provide anti-IP-spoofing mittigation. 
-Set this to inpruve script run time and avoid quaring DNS servers for your IP address.
+CLI-Option | Variable | Notes
+----------|-----------|------
+-B="" or --bridge-nickname="" 		| _tor_bridge_nickname 	| Sets internall variable `${_tor_node_name}` and if set to non-space string, this will cause torrc-bridge to be renamed as well as what start/stop script will controll it's processes.
+-T="" or --tor-node-types="" 		| _tor_node_types 		| If bridge is passed then activate funtions required to write configs.
+-TDNSP="" or --tor-dns-port="" 		| _tor_dns_port 		| Sets related torrc configuration file's DNS port and is used by iptables script for opening specifide port.
+-TD="" or --tor-directory="" 		| _tor_directory 		| If modifying a chroot jailed installation, point this to that jailed `/etc` directory.
+-TU="" or --tor-user="" 			| _tor_user 			| If installing on non-Debian Linux distrobutions this may allow for writing error free torrc files.
+-TBT="" or --tor-bridge-types="" 	| _bridge_types 		| Tells [Torrc_bridge_configs] function to write customized lines to torrc file based on prefferances. 
+-TOP="" or --tor-or-port="" 		| _tor_or_port 			| Sets the `ORPort` configuration line in related torrc file as well as writes iptables rules to allow incoming connections on the definded port.
+-Lipv4="" or --local-ipv4=""		| _nat_ipv4				| Sets the `Address` & `ORListenAddress` & `TransListenAddress` configuration lines in related torrc file as well as writing iptables rules to allow incoming connections on the defined port.
+-Eipv4="" or --external-ipv4="" 	| _external_ipv4 		| Set this to inpruve script run time and avoid quaring DNS servers for your IP address.
 
