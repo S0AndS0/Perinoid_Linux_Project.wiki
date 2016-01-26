@@ -8,3 +8,34 @@ Further documentation and discussion maybe found at the following links.
 
 [Tor-Talk](https://lists.torproject.org/pipermail/tor-talk/2016-January/039981.html) : Discussion and itroduction of project goals to Tor comunity.
 
+# S0AndS0's To-Do list
+
+- add options beyond [-C=...] for setting socks port in Tor client torrc file and Privoxy
+
+- add `RelayBadwidthRate` & `RelayBandwidthBurst` CLI-options and variable controlls to 
+[`Torrc_bridge_configs`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/tor/torrc_writers/torrc_bridge_configs.sh) 
+& [`Torrc_exit_configs`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/tor/torrc_writers/torrc_exit_configs.sh) 
+functions
+
+- add `MyFamily` & `ContactInfo` CLI-options and variable controlls to 
+[`Torrc_exit_configs`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/tor/torrc_writers/torrc_exit_configs.sh) 
+function
+
+- compleat nginx installation and configuration for hidden service, exit and public bridge node options
+
+- incorperate firewall directory's scipts into `functions/iptables` directory and add parser
+
+- add fail2ban filters and actions for hidden services and exit nodes
+
+- add Whonix installer to main script
+
+- add `KVM` installer to main script
+
+- add `VMWare` installer to main script
+
+- add apparmor and selinux configurations/modifications
+
+- add ModSecurity installation and configurations for exsisting nginx source install options
+
+- add sujestions from requests
+
