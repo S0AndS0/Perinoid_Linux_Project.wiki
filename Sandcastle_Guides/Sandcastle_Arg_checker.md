@@ -1,21 +1,21 @@
-The `Arg_checker` function originated from a [StackOverFlow](http://stackoverflow.com/a/24121652/2632107) post and has expanded considerably to handle many more options than the author discribed.
+The `Arg_checker` function originated from a [StackOverFlow](http://stackoverflow.com/a/24121652/2632107) post and has expanded considerably to handle many more options than the author described.
 
-This has been modifide from the above example such that the function maybe called multiple times during scripted run-time; allowing for customized error reporting and verbose scripted actions.
+This has been modified from the above example such that the function maybe called multiple times during scripted runtime; allowing for customized error reporting and verbose scripted actions.
 ```bash
 ## Print help and log errors example 1
 <command_to_test> || Arg_checker --help='<function_name>' --exit='# [<command_to_test>] # Failed' -ep='<function_name>'
 ## Print help and log errors example 2
-_function_args="${@:---help='<function_name>' --exit='# [<function_name>] # Failed to recieve any arguments'}"
+_function_args="${@:---help='<function_name>' --exit='# [<function_name>] # Failed to receive any arguments'}"
 ## Print function name after assigning variables based on command line options in ${_function_args}
 Arg_checker ${_function_args} -ep='<function_name>'
 ```
 
-What follows is an abriged version of the `Arg_checker` function with custom features exposed.
+What follows is an abridged version of the `Arg_checker` function with custom features exposed.
 ```bash
 Arg_checker(){
-	_script_args="${@:---help='Arg_checker' --exit='# [Arg_checker] # Failed to recieve any arguments'}"
+	_script_args="${@:---help='Arg_checker' --exit='# [Arg_checker] # Failed to receive any arguments'}"
 	if [ "${#_script_args}" -gt "0" ]; then
-		echo "## Notice [Arg_checker] parsing general arguments and setting thier variables..."
+		echo "## Notice [Arg_checker] parsing general arguments and setting their variables..."
 		for _KEY in ${_script_args}; do
 			case "${_prefix}${_KEY}" in
 				-ep=*|--external-parse=*)	_key="-ep" ;	_value="${_KEY#*=}" ;;
@@ -47,37 +47,37 @@ Arg_checker(){
 				;;
 			esac
 		done
-		echo "#	Notice [Arg_checker] parsing spicific arguments for any [-h=...] values"
+		echo "#	Notice [Arg_checker] parsing specific arguments for any [-h=...] values"
 		if [ "${#_help_args}" != "0" ]; then
 			Parse_help "${_help_args}" "${_exit:-0}"
 		fi
-## Check for presance of [-vf] value and load befor further processing any variables
-#	assigned within, note this maybe used to over-write exsisting values
+## Check for presence of [-vf] value and load before further processing any variables
+#	assigned within, note this maybe used to overwrite existing values
 		if [ "${_external_parse}" = "${_script_name}" ]; then
-			echo "#	Notice [Arg_checker] parsing spicific arguments for any [-vf=...] values"
+			echo "#	Notice [Arg_checker] parsing specific arguments for any [-vf=...] values"
 		fi
 		if [ "${#_var_files}" != "0" ]; then
 			if [ "${_external_parse}" = "${_script_name}" ]; then
-				echo "#	Notice : [-vf] option detected, parsing aguments from [${_var_files//,/] and [}] file(s)."
+				echo "#	Notice : [-vf] option detected, parsing arguments from [${_var_files//,/] and [}] file(s)."
 			fi
 			Parse_varfile_load "${_var_files}"
 		fi
 		if [ "${#_external_ipv4}" = "0" ]; then
-			echo '## Warning [Arg_checker] function detected no [-ip] argument passed, nore was this value set via [-vf] argument.'
-			echo "#	if using [${_script_name}] for client only installation you may feed fauls vales, ei [-ip=1.1.1.1]"
-			echo "#	however, if using [${_script_name}] for any other perpious you may press [Enter] when promted"
-			echo '#	to have this value automaticly assigned for you via a request to [opendns.com] during run-time'
+			echo '## Warning [Arg_checker] function detected no [-ip] argument passed, nor was this value set via [-vf] argument
+			echo "#	if using [${_script_name}] for client only installation you may feed false vales, ei [-ip=1.1.1.1]"
+			echo "#	however, if using [${_script_name}] for any other previous you may press [Enter] when prompted"
+			echo '#	to have this value automatically assigned for you via a request to [opendns.com] during runtime'
 			echo ''
-			echo '# Press [Ctrl^c] to quit now, or [Enter] to auto-assigne, or [your-ip] if known to assigne now...'
-			echo '#	Your choise...? ~: '
+			echo '# Press [Ctrl^c] to quit now, or [Enter] to auto-assign, or [your-ip] if known to assign now...'
+			echo '#	Your choice...? ~: '
 			read _read_external_ipv4
 			if [ "${#_read_external_ipv4}" != "0" ]; then
-				echo "#	Setting [${_read_external_ipv4}] to [\${_external_ipv4}] variable and continueing..."
+				echo "#	Setting [${_read_external_ipv4}] to [\${_external_ipv4}] variable and continuing..."
 				_external_ipv4="${_read_external_ipv4}"
 			fi
 		fi
 		if [ "${_external_parse}" = "${_script_name}" ]; then
-			echo "#	Beguinning tor installation process for [${_script_name}], this may take more"
+			echo "#	Beginning tor installation process for [${_script_name}], this may take more"
 			echo "#	than a minuet, please [${USER}] be present and pashent..."
 		elif [ "${_external_parse}" != "${_script_name}" ]; then
 			_arg_check_count="$((${_arg_check_count:0}+1))"
@@ -168,7 +168,7 @@ Error_generator(){
 			echo "#${_now}#${_message}" | tee -a ${_log_dest}
 		fi
 		if [ "${_exit}" = "0" ]; then
-			echo "#${_now}#	exit status not triggured in [Error_generator] function, silently allowing further processng..." >> ${_log_dest}
+			echo "#${_now}#	exit status not triggered in [Error_generator] function, silently allowing further processing..." >> ${_log_dest}
 		elif [ "${#_exit}" -gt "0" ]; then
 			echo "# Additionally : ${_exit}" | tee -a ${_log_dest}
 			exit 1

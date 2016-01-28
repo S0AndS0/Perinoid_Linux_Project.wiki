@@ -1,7 +1,7 @@
-By default this script pack will output cofiguration file upon error free run.
-These maybe used latter to replicate an identical setup or with a little moddification a very similar setup as what was just compleated.
+By default this script pack will output configuration file upon error free run.
+These maybe used latter to replicate an identical setup or with a little modification a very similar setup as what was just completed.
 
-The examples that follow will need modification befor loading with the following command but may help you in writing one from scratch for a custom setup too.
+The examples that follow will need modification before loading with the following command but may help you in writing one from scratch for a custom setup too.
 
 ```bash
 bash Sandcastle.sh -vf=<your_config_file>
