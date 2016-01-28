@@ -38,4 +38,101 @@ Note you'll need to set `-Eipv4=1.2.3.4` and `-Eipv6=f:8:::9:1` to valid address
 bash Sandcastle.sh -A=tor -T=exit -ipv6=yes -Eipv4=1.2.3.4 -Eipv6=f:8:::9:1 -E=Exit_nickname -I=aptget
 ```
 
+# All known commandline options
+
+Values in `Default Value` collom that contain a value are usually set by `default_variables`, those that are labled `(dynamic)` are usually set by `Check_host_enviroment` function. 
+Any of the following maybe set manually through the use of `CLI Options` or by saving a file with a list of varaibles (one per line) assigned and calling the configuration file via the following command
+```bash
+bash Sandcastle.sh --var-file=/path_to/custom_configs.sh
+```
+
+Note some of the `CLI Options` may change a bit so using the above command is the best way to keep custom scripts working with this script pack. The project Wiki will be updated as new options are added to `Arg_checker` function.
+
+CLI Options | Variable Name | Default Value | Notes
+------------|---------------|---------------|------
+`-ep=""` or `--external-parse=""` | `_external_parse` | `<function_Name>` | Set internally by each function that assignes variables based on bellow options
+`-A=""` or `--apps-list=""` | `_application_list` | (dynamic) | Sets what applications to check with `Install_apt` function. Used when `-I=aptget` is passed to `Sandcastle.sh` script
+`-AT=""` or `--apt-target=""` | `_apt_target_release` | (dynamic) | Sets custom `/etc/apt/preferance.d` files on host and jails to prevent accedental kernel upgrades
+`-AY="" or `--apt-yes=""` | `_auto_yn` | `no` | Sets `-y` option on scripted `apt-get install` commands if `yes` or `y`. Used when `-I=aptget` is passed to `Sandcastle.sh` script
+`-ABipv4="" or `--add-bridge-ipv4=""` | `_bridge_ipv4_to_add` | (user-set) | Sets IPv4 address to write to torrc client node configuration files if client requires bridge as first hop
+`-ABipv6="" or `--add-bridge-ipv6=""` | `_bridge_ipv6_to_add` | (user-set) | Sets IPv6 address to write to torrc client node configuration files if client requires bridge as first hop
+`-ABf=""` or `--add-bridge-finger=""` | `_bridge_finger_print_to_add` | (user-set) | Sets brige finger print to write to torrc client node configuration files if client requires bridge as first hop
+`-ABt=""` or `--add-bridge-type=""` | `_bridge_type_to_add` | (user-set) | Sets brige type to write to torrc client node configuration files if client requires bridge as first hop
+`-ABp=""` or `--add-bridge-port=""` | `_bridge_port_to_add` | (user-set) | Sets brige port to write to torrc client node configuration files if client requires bridge as first hop
+`-aipv4=""` or `--admin-ipv4=""` | `_admin_ipv4` | (user-set) | Sets IPv4 address to not filter through customized iptables filtering chains
+`-aipv6=""` or `--admin-ipv6=""` | `_admin_ipv6` | (user-set) | Sets IPP6 address to not filter through customized iptables filtering chains
+`-B=""` or `--bridge-nickname=""` | `_tor_bridge_nickname` | bridge_node | Sets nickname to write to Tor's bridge torrc file. Used when `-T=bridge` is passed to `Sandcastle.sh` script.
+`-BA=""` or `--btc-address=""` | `_btc_address` | (user-set) | Only used in torrc config files for nonclient & non-hidden service nodes; ie when `-T=bridge,exit,relay` is passed to `Sandcastle.sh` script.
+`-B9D=""` or `--bind9-dir=""` | `_bind9_dir` | `/etc` | Sets directory to look for `/bind9/` directory, usefull if installing to a chroot jail from host.
+`-B9U=""` or `--bind9-user=""` | `_bind9_user` | `named` | Sets user/group to run `bind9` under. Usefull if installing from source via `-I=source` passed to `Sandcastle.sh` script.
+`-B9ipv4=""` or `--bind9-ipv4=""` | `_bind9_ipv4` | `127.0.0.1` | Sets IPv4 address to bind to for bind9 service.
+`-B9P=""` or `--bind9-port=""` | `_bind9_port` | `53` | Sets port for bind9 service to bind to.
+`-C=""` or `--connections=""` | `_connection_count` | `8` | Sets number of Tor client connections to load balance between.
+`-E=""` or `--exit-nickname=""` | `_tor_exit_nickname` | `exit_node` | Sets nickname value on torrc exit node file.
+`-EA=""` or `--email-address=""` | `_email_address` | (user-set) | Sets contact info for Tor nodes that are not client or hidden service type; ie when `-T=bridge,exit,relay` is passed to `Sandcastle.sh` script.
+`-Eipv4=""` or `--external-ipv4=""` | `_external_ipv4` | (user-set) or checks OpenDNS | Sets IPv4 externall address for iptables and spiciffic Tor node types that require it.
+`-Eipv6=""` or `--external-ipv6=""` | `_external_ipv6` | (user-set) | Sets IPv6 externall address for iptables and spiciffic Tor node types that require it.
+`-ex=""` or `--exit=""` | `_exit` | (dynamic) | If `0` logs errors without exiting if a string then exit after writng string to log file.
+
+`-FD=""` or `--firejail-dir=""` | `_firejail_dir` | `/etc` | Sets directory to look for `/firejail/` directory, usefull if installing within chroot jail from host.
+`-FSN=""` or `--firejail-service-name=""` | `_firejail_service_name` | `nginx` | 
+`-FBI=""` or `--firejail-bridge-interface=""` | `_firejail_bridge_interface` | `br0` | 
+`-FBF=""` or `--firejail-bridge-forward=""` | `_firejail_bridge_forward` | `no` | 
+`-FHI=""` or `--firejail-host-interface=""` | `_firejail_host_interface` | `eth0` | 
+`-FBipv4=""` or `--firejail-bridge-ipv4=""` | `_firejail_bridge_ipv4` | `10.10.20.1` | 
+`-FNipv4=""` or `--firejail-nat-ipv4=""` | `_firejail_nat_ipv4` | `10.10.20.0` | 
+
+`-F2BD=""` or `--fail2ban-dir=""` | `_fail2ban_dir` | `/etc` | 
+
+`-HAC=""` or `--hidden-auth-cookie=""` | `_hidden_auth_cookie` | (user-set) | 
+`-h=""` or `--help=""` | `_help_args` | (dynamic)/(user-set) | 
+`-I=""` or `--install=""` | `_install_method` | `aptget` | 
+`-ipv6=""` or `--enable-ipv6=""` | `_enable_ipv6` | `no` | 
+`-Lipv4=""` or `--local-ipv4=""` | `_nat_ipv4` | (dynamic) | 
+`-Lipv6=""` or `--local-ipv6=""` | `_nat_ipv6` | (dynamic) | 
+`-ND=""` or `--nginx-dir=""` | `_nginx_dir` | `/etc` | 
+`-NHP=""` or `--nginx-http_port=""` | `_nginx_http_port` | `8080` | 
+`-NI=""` or `--nginx-index=""` | `_nginx_index` | `index.html` | 
+`-NSN="" `or `--nginx-sevice-name=""` | `_nginx_service_name` | `hidden_service` | 
+`-NSP=""` or `--nginx-ssl-port=""`| `_nginx_ssl_port` | `8443` | 
+`-NU=""` or `--nginx-url=""` | `_nginx_url` | (dynamic) | 
+`-OSP=""` or `--openssh-port=""` | `_openssh_port` | `22` | 
+`-p=""` or `--passwd=""` | `_passwd` | `12` | 
+`-PD=""` or `--privoxy-dir=""` | `_privoxy_dir` | `/etc` | 
+`-PU=""` or `--privoxy-user=""` | `_privoxy_user` | `privoxy` | 
+`-PoD=""` or `--polipo-dir=""` | `_polipo_dir` | `/etc` | 
+`-PoU=""` or `--polipo-user=""` | `_polipo_user` | `polipo` | 
+`-R=""` or `--relay-nickname=""` | `_tor_relay_nickname` | `relay_node` | 
+`-Rbr=""` or `--relay-bandwidth-rate=""` | `_tor_relay_bandwidth_rate` |  | 
+`-Rbb=""` or `--relay-bandwidth-burst=""` | `_tor_relay_bandwidth_burst` |  | 
+`-SHN=""` or `--ssh-host-name=""` | `_ssh_host_name` | (user-set) | 
+`-SHD=""` or `--ssh-host-domain=""` | `_ssh_host_domain` | (user-set) | 
+`-SqD=""` or `--squid-dir=""` | `_squid_dir` | `/etc` | 
+`-SqU=""` or `--squid-user=""` | `_squid_user` | `squid` | 
+`-T=""` or `--tor-node-types=""` | `_tor_node_types` | `client` | 
+`-TD=""` or `--tor-directory=""` | `_tor_directory` | `/etc` | 
+`-TU=""` or `--tor-user=""` | `_tor_user` | `debian-tor` | 
+`-TBT=""` or `--tor-bridge-types=""` | `_bridge_types` |  | 
+`-TCT=""` or `--tor-client-types=""` | `_client_types` | null | 
+`-TDP=""` or `--tor-dir-port=""` | `_tor_dir_port` | `9030` | 
+`-TET=""` or `--tor-exit-types=""` | `_exit_types` | null | 
+`-TRT=""` or `--tor-relay-types=""` | `_relay_types` |  | 
+`-TRCP=""` or `--tor-relay-control-port=""` | `_tor_relay_control_port` | `9051` | 
+`-TST=""` or `--tor-service-types=""` | `_service_types` | (user-set) | 
+`-TSC=""` or `--tor-service-client=""` | `_tor_service_clients` | (user-set) | 
+`-TSA=""` or `--tor-service-address=""` | `_tor_hidden_service_addr` | `127.0.0.1` | 
+`-TSP=""` or `--tor-ssh-port=""` | `_tor_ssh_port` | `22422` | 
+`-TDNSP=""` or `--tor-dns-port=""` | `_tor_dns_port` | `5300` | 
+`-TSBA=""` or `--tor-socks-bind-address=""` | `_tor_socks_bind_address` |  | 
+`-TSLA=""` or `--tor-socks-listen-address=""` | `_tor_socks_listen_address` |  | 
+`-TWP=""` or `--tor-web-port=""` | `_tor_web_port` | `8080` | 
+`-TOP=""` or `--tor-or-port=""` | `_tor_or_port` | `8443` | 
+`-TOP=""` or `--tor-trans-port=""` | `_tor_trans_port` | `9040` | 
+`-TVAN=""` or `--tor-virtual-addr-network=""` | `_tor_virtual_addr_network` | `10.192.0.0/10` | 
+`-t=""` or `--temp-directory=""` | `_temp_dir` |  | 
+`-tcp-ports=""` or `--tcp-ports=""` | `_tcp_ports` | (dynamic) | 
+`-vf=""` or `--var-file=""` | `_var_files` | (user-set) | 
+`-W=""` or `--web-directory=""` | `_tor_web_dir` | `8080` | 
+
+
 
