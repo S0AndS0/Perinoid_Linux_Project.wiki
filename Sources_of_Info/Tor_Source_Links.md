@@ -24,3 +24,5 @@
 
 [Tor Bind9 DNS instructions](https://trac.torproject.org/projects/tor/wiki/doc/BIND)
 
+[Tor configurations](https://trac.torproject.org/projects/tor/wiki/doc/TransparentProxy)
+

@@ -3,4 +3,5 @@
 
 [Neat trick to removing orphened apt packages](https://github.com/OpenTreeOfLife/germinator/wiki/Debian-upgrade-notes:-jessie-and-openjdk-8)
 
+[Security Updates sechedual](http://www.the-art-of-web.com/system/cron-apt-wheezy/)
 
