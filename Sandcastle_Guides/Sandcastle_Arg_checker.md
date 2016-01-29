@@ -45,6 +45,11 @@ Arg_checker(){
 					_prefix="" ; _key=""
 					_var_files="${_value}"
 				;;
+				-W)
+					_prefix="" ; _key=""
+					_tor_web_dir="${_value}"
+					Output_variables_file "_tor_web_dir" "${_tor_web_dir}"
+				;;
 			esac
 		done
 		echo "#	Notice [Arg_checker] parsing specific arguments for any [-h=...] values"
@@ -145,6 +150,7 @@ Parse_help(){
 	fi
 }
 ```
+
 This is the `Error_generator` function called by above `Arg_checker` function for generating error logs if `-ex="<string_or_command_to_log>"`
 ```bash
 Error_generator(){
@@ -180,4 +186,45 @@ Error_generator(){
 }
 ```
 
+This is the `Output_variables_file` function called by above `Arg_checker` function for generating customized configuration files.
+```bash
+Output_variables_file(){
+	_var_name="${1:?}"
+	_var_value="${2:?}"
+	if [ "${_external_parse}" != "${_script_name}" ] && [ "${_external_parse}" = -o "END" "end" ]; then
+		_vars_out_file="${_script_dir}/variables/${USER}_vars.sh"
+		Overwrite_config_checker "${_vars_out_file}"
+		echo "${_var_name}=${_var_value}" | tee -a ${_vars_out_file}
+		## Uncomment to clear value after writing
+		#${_var_name}=${_var_value}
+	elif [ "${_external_parse}" != "${_script_name}" ] && [ "${_external_parse}" = -o "WRITE" "write" ]; then
+		_vars_out_file="${_script_dir}/variables/${USER}_vars.sh"
+		echo "${_var_name}=${_var_value}" | tee -a ${_vars_out_file}
+	fi
+}
+```
+
+# Okay... so what does the above do?
+
+This scripted logic allows for these functions to be called by other functions within this script pack to have thier respective vriables assigned from arguments passed to `Sandcastl.sh` script. To start from [`Arg_checker`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/arg_checker.sh) we read command line options into thier respective variables
+
+- if `_script_args` contains a value then attempt to read them through `for` & `case` loop to assign variables
+
+-- if at any point `-ep=Sandcastle.sh` is read, then print start up messages
+
+-- if `_help_args` contains a value, string or number, pass control over to [`Parse_help`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/parse_help.sh) function
+
+--- if `_help_args` contains a reconized function name then print documentation found for the related function before checking exit status.
+
+--- when [`Parse_help`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/parse_help.sh) function is called if `_exit` contains a value other than `0`, then quit script run time after printing help documentation.
+
+--- if `_exit` contains a string then pass control over to [`Error_generator`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/error_generator.sh) function after printing documentation.
+
+---- When [`Error_generator`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/error_generator.sh) function is called log string to error log before exiting.
+
+-- if `_var_files` contains a value attempt to load with [`Parse_varfile_load`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/parse_varfile_load.sh) function which essentally runs the `source` command if the file is found.
+
+-- if `_external_parse` does not equal `Sandcastle.sh` (set by `-ep=""`) then add `1` to `_arg_check_count`'s internall variable and print the stirng contained within `_external_parse` after assigning variables. Essentally this prints where you are in scripted run time allong with the current function that is having variables set.
+
+- if `_script_args` does not equal any value then exit with error message.
 
