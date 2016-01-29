@@ -19,7 +19,7 @@ And will require that `<command_to_test>` & `<function_name>` be set properly to
 
 This script pack allows for many ways to add new features and functions that make use of existing variables, functions, and scripts.
 
-To load all functions and assigne variables without calling any by default pass `-A=NULL` to the `Sandcastle.sh` script and then add calls to the custom script that makes use of these values via `;` or `&&` like so
+To load all functions and assign variables without calling any by default pass `-A=NULL` to the `Sandcastle.sh` script and then add calls to the custom script that makes use of these values via `;` or `&&` like so
 
 ```bash
 user@host~# bash ~/Downloads/Perinoid_Linux_Project/Sandcastle.sh --apps-list=NULL ; /path_to/customscript.sh

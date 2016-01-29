@@ -38,9 +38,9 @@ Note you'll need to set `-Eipv4=1.2.3.4` and `-Eipv6=f:8:::9:1` to valid address
 bash Sandcastle.sh -A=tor -T=exit -ipv6=yes -Eipv4=1.2.3.4 -Eipv6=f:8:::9:1 -E=Exit_nickname -I=aptget
 ```
 
-# All known commandline options
+# All known command line options
 
-Values in `Default Value` collom that contain a value are usually set by `default_variables`, those that are labled `(dynamic)` are usually set by `Check_host_enviroment` function. 
+Values in `Default Value` collom that contain a value are usually set by `default_variables`, those that are labeled `(dynamic)` are usually set by `Check_host_enviroment` function. 
 Any of the following maybe set manually through the use of `CLI Options` or by saving a file with a list of varaibles (one per line) assigned and calling the configuration file via the following command
 ```bash
 bash Sandcastle.sh --var-file=/path_to/custom_configs.sh
@@ -54,7 +54,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`<function_Name>` | Set internally by each function that assignes variables based on bellow options
+`<function_Name>` | Set internally by each function that assigns variables based on bellow options
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -71,7 +71,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-(dynamic) | Sets custom `/etc/apt/preferance.d` files on host and jails to prevent accedental kernel upgrades
+(dynamic) | Sets custom `/etc/apt/preferance.d` files on host and jails to prevent accidental kernel upgrades
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -167,7 +167,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`named` | Sets user/group to run `bind9` under. Usefull if installing from source via `-I=source` passed to `Sandcastle.sh` script.
+`named` | Sets user/group to run `bind9` under. Useful if installing from source via `-I=source` passed to `Sandcastle.sh` script.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -195,6 +195,14 @@ Default Value | Notes
 
 CLI Options | Variable Name 
 ------------|--------------
+`-chm=""` or `--chroot-mount=""`
+
+Default Value | Notes
+--------------|------
+(dynamic) | Not yet incorporated
+
+CLI Options | Variable Name 
+------------|--------------
 `-E=""` or `--exit-nickname=""` | `_tor_exit_nickname`
 
 Default Value | Notes
@@ -215,7 +223,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-(user-set) or checks OpenDNS | Sets IPv4 externall address for iptables and spiciffic Tor node types that require it.
+(user-set) or checks OpenDNS | Sets IPv4 external address for iptables and specific Tor node types that require it.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -223,7 +231,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-(user-set) | Sets IPv6 externall address for iptables and spiciffic Tor node types that require it.
+(user-set) | Sets IPv6 external address for iptables and specific Tor node types that require it.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -231,7 +239,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-(dynamic) | If `0` logs errors without exiting if a string then exit after writng string to log file.
+(dynamic) | If `0` logs errors without exiting if a string then exit after writing string to log file.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -239,7 +247,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`/etc` | Sets directory to look for `/firejail/` directory, usefull if installing within chroot jail from host.
+`/etc` | Sets directory to look for `/firejail/` directory, useful if installing within chroot jail from host.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -302,7 +310,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`/etc` | Not yet incorperated
+`/etc` | Not yet incorporated
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -320,7 +328,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-(dynamic)/(user-set) | This baybe used by the user to inspect available help documentation for verious functions, or this maybe used within functions to print help documentation when errors are encountered.
+(dynamic)/(user-set) | This baybe used by the user to inspect available help documentation for various functions, or this maybe used within functions to print help documentation when errors are encountered.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -328,7 +336,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`aptget` | Available options are `source` or `safe` or `experoment`, often `safe` is sunonimus with `aptget` but on occasion `source` maybe prefered if this option is selected.
+`aptget` | Available options are `source` or `safe` or `experoment`, often `safe` is synonymous with `aptget` but on occasion `source` maybe prefered if this option is selected.
  both `aptget` & `source` overide settings based on `experoment` or `safe`
 
 CLI Options | Variable Name 
@@ -337,7 +345,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`no` | Alternent option is `yes`.
+`no` | Alternative option is `yes`.
 
 CLI Options | Variable Name 
 ------------|--------------

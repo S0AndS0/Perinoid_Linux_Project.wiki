@@ -206,7 +206,7 @@ Output_variables_file(){
 
 # Okay... so what does the above do?
 
-This scripted logic allows for these functions to be called by other functions within this script pack to have thier respective vriables assigned from arguments passed to `Sandcastl.sh` script. To start from [`Arg_checker`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/arg_checker.sh) we read command line options into thier respective variables
+This scripted logic allows for these functions to be called by other functions within this script pack to have their respective variables assigned from arguments passed to `Sandcastl.sh` script. To start from [`Arg_checker`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/arg_checker.sh) we read command line options into thier respective variables
 
 - if `_script_args` contains a value then attempt to read them through `for` & `case` loop to assign variables
 
@@ -214,7 +214,7 @@ This scripted logic allows for these functions to be called by other functions w
 
 -- if `_help_args` contains a value, string or number, pass control over to [`Parse_help`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/parse_help.sh) function
 
---- if `_help_args` contains a reconized function name then print documentation found for the related function before checking exit status.
+--- if `_help_args` contains a recognized function name then print documentation found for the related function before checking exit status.
 
 --- when [`Parse_help`](https://github.com/S0AndS0/Perinoid_Linux_Project/blob/master/functions/shared/parse_help.sh) function is called if `_exit` contains a value other than `0`, then quit script run time after printing help documentation.
 
