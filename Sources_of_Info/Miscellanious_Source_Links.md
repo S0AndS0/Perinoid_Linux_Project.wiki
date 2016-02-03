@@ -29,3 +29,9 @@ Written by `unsynchronized` on StackOverFlow to demonstrate matching commandline
 
 [PHP send HTML email](http://www.w3schools.com/php/func_mail_mail.asp)
 
+[chroot general guide from `www.digitalocean.com`](https://www.digitalocean.com/community/tutorials/how-to-configure-chroot-environments-for-testing-on-an-ubuntu-12-04-vps)
+
+[chroot ARMhf guide from `blog.night-shade.org.uk`](https://blog.night-shade.org.uk/2013/12/building-a-pure-debian-armhf-rootfs/)
+
+[chroot copy `sudo`ers from `jblevins.org`](http://jblevins.org/log/ubuntu-chroot)
+
