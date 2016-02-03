@@ -83,7 +83,7 @@ Default Value | Notes
 
 CLI Options | Variable Name 
 ------------|--------------
-`-ABipv4="" or `--add-bridge-ipv4=""` | `_bridge_ipv4_to_add`
+`-ABipv4=""` or `--add-bridge-ipv4=""` | `_bridge_ipv4_to_add`
 
 Default Value | Notes
 --------------|------
@@ -91,7 +91,7 @@ Default Value | Notes
 
 CLI Options | Variable Name 
 ------------|--------------
-`-ABipv6="" or `--add-bridge-ipv6=""` | `_bridge_ipv6_to_add`
+`-ABipv6=""` or `--add-bridge-ipv6=""` | `_bridge_ipv6_to_add`
 
 Default Value | Notes
 --------------|------
@@ -195,7 +195,15 @@ Default Value | Notes
 
 CLI Options | Variable Name 
 ------------|--------------
-`-chm=""` or `--chroot-mount=""`
+`-chm=""` or `--chroot-mount=""` | `arg_mount`
+
+Default Value | Notes
+--------------|------
+(dynamic) | Not yet incorporated
+
+CLI Options | Variable Name 
+------------|--------------
+`-chu=""` or `--chroot-unmount=""` | `arg_un_mount`
 
 Default Value | Notes
 --------------|------
@@ -528,7 +536,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`client` | 
+`client` | Accepted values are `bridge`, `client`, `exit`, `relay`, `service`
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -616,7 +624,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`127.0.0.1` | 
+`127.0.0.1` | Used to write web server's listen address to Tor's hidden service torrc configuration files.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -632,7 +640,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`5300` | 
+`5300` | Used to write DNS port lines to Tor client node torrc files.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -640,13 +648,15 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`127.0.0.1` | 
+`127.0.0.1` | Used to write socks bind address lines to Tor client node torrc files.
 
 CLI Options | Variable Name 
 ------------|--------------
 `-TSLA=""` or `--tor-socks-listen-address=""` | `_tor_socks_listen_address`
 
-`127.0.0.1` | 
+Default Value | Notes
+--------------|------
+`127.0.0.1` | Used to write socks listen address lines to Tor client node torrc files.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -654,7 +664,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`8080` | 
+`8080` | The same port that your web server or app is listening on.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -678,7 +688,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`10.192.0.0/10` | 
+`10.192.0.0/10` | Used by `privet` sub type Tor bridge nodes to provide a virtual network to bond to.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -702,7 +712,7 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-(user-set) | 
+(user-set) | Loads given file's variables into script run time.
 
 CLI Options | Variable Name 
 ------------|--------------
@@ -710,5 +720,5 @@ CLI Options | Variable Name
 
 Default Value | Notes
 --------------|------
-`/var/www/tor` | 
+`/var/www/tor` | Where Tor's hidden service's network accessable web content
 
